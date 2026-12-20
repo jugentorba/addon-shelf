@@ -491,5 +491,570 @@ window.NUVIO_ADDONS = [
     note: 'Open setup to connect your library, then copy your personal manifest link.',
     manifestUrl: 'https://watchly.elfhosted.com/manifest.json',
     configureUrl: 'https://watchly.elfhosted.com/configure'
+  },
+
+  // ------------------------------------------------- more catalogs & metadata
+  {
+    id: 'aiocatalogs',
+    name: 'AIOCatalogs',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Combines multiple catalog addons into one addon with a configuration page for picking and arranging the catalogs you want.',
+    note: 'Open setup to choose catalog sources and order, then copy your personal manifest link.',
+    manifestUrl: 'https://aio.pantelx.com/manifest.json',
+    configureUrl: 'https://aio.pantelx.com/configure'
+  },
+  {
+    id: 'animaze',
+    name: 'Animaze',
+    category: 'catalogs',
+    types: ['anime', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'A weekly updated catalog of top anime series pulled from AniList and Ranker.',
+    note: 'Open setup to choose which anime rows to show, then copy your personal manifest link.',
+    manifestUrl: 'https://animaze-fohz.onrender.com/manifest.json',
+    configureUrl: 'https://animaze-fohz.onrender.com/configure'
+  },
+  {
+    id: 'animes-season',
+    name: "Animes' Season",
+    category: 'catalogs',
+    types: ['anime', 'movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'A catalog addon that lists the latest anime seasons so you can see what is currently airing.',
+    note: null,
+    manifestUrl: 'https://victorgveloso.github.io/animes-season-addon/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'channel-rewind',
+    name: 'Channel Rewind — Disney',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Walt Disney Pictures films, Disney Channel originals, and Disney and Pixar animation as catalog rows.',
+    note: null,
+    manifestUrl: 'https://channel-rewind-collection.pages.dev/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'christmas-movies',
+    name: 'Christmas Movies',
+    category: 'catalogs',
+    types: ['movie'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'A seasonal Cinemeta catalog row of popular Christmas movies.',
+    note: null,
+    manifestUrl: 'https://cinemeta-catalogs.strem.io/christmaspopular/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'disney-es',
+    name: 'Disney · Animación y Pixar (ES)',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Spanish-language catalog rows for Disney and Pixar animation, organized by release and franchise. Catalog only — no playback or links.',
+    note: null,
+    manifestUrl: 'https://yancha10.github.io/stremio-dragonball-es-catalog/disney/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'dragon-ball-es',
+    name: 'Dragon Ball ES — Cronología',
+    category: 'catalogs',
+    types: ['anime', 'movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Spanish-language Dragon Ball catalog with a main viewing-order tab mixing series, movies, specials, OVAs and alternate timelines. Catalog only.',
+    note: null,
+    manifestUrl: 'https://yancha10.github.io/stremio-dragonball-es-catalog/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'looney-tunes-es',
+    name: 'Looney Tunes · Clásicos y más (ES)',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Spanish-language catalog of Looney Tunes and Merrie Melodies shorts, movies and series by decade. Catalog only — no playback or links.',
+    note: null,
+    manifestUrl: 'https://yancha10.github.io/stremio-dragonball-es-catalog/looney/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'pixar-es',
+    name: 'Pixar · Filmografía (ES)',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Spanish-language Pixar filmography catalog rows organized by release and franchise. Catalog only — no playback or links.',
+    note: null,
+    manifestUrl: 'https://yancha10.github.io/stremio-dragonball-es-catalog/pixar/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'myshows',
+    name: 'MyShows Lists',
+    category: 'catalogs',
+    types: ['series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Turns your MyShows.me profile lists into Nuvio catalog rows for tracking series.',
+    note: 'Open setup to connect your MyShows profile, then copy your personal manifest link.',
+    manifestUrl: 'https://d882a1b1dbbf-myshows-stremio-addon.baby-beamup.club/manifest.json',
+    configureUrl: 'https://d882a1b1dbbf-myshows-stremio-addon.baby-beamup.club/configure'
+  },
+  {
+    id: 'ott-catalog',
+    name: 'OTTCatalog',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs', 'metadata'],
+    tags: [],
+    description:
+      'Catalog of movies and TV shows available on OTT platforms such as Netflix, Prime Video and Disney+ Hotstar.',
+    note: null,
+    manifestUrl: 'https://5c338d22c948-ott-catalog.baby-beamup.club/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'random-movie',
+    name: 'Random Movie',
+    category: 'catalogs',
+    types: ['movie'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'A “pick a random movie” catalog row. Configure it whenever you want a fresh random pick.',
+    note: 'Open setup to generate a new random pick, then copy your personal manifest link.',
+    manifestUrl: 'https://1fe84bc728af-random-movie.baby-beamup.club/manifest.json',
+    configureUrl: 'https://1fe84bc728af-random-movie.baby-beamup.club/configure'
+  },
+  {
+    id: 'stremio-stats',
+    name: 'Stremio Stats',
+    category: 'catalogs',
+    types: ['movie'],
+    provides: ['catalogs', 'metadata'],
+    tags: [],
+    description:
+      'Your viewing stats as catalog rows: films watched, hours, favourite genres and directors, days and times.',
+    note: 'Open setup to view the full dashboard and copy your personal manifest link.',
+    manifestUrl: 'https://stremiostats.stream/manifest.json',
+    configureUrl: 'https://stremiostats.stream/configure'
+  },
+  {
+    id: 'tmdb-alternatives',
+    name: 'TMDB Alternatives',
+    category: 'catalogs',
+    types: ['series'],
+    provides: ['catalogs', 'metadata'],
+    tags: [],
+    description:
+      'Catalogs for selected series (Netflix and similar) in alternative viewing order.',
+    note: null,
+    manifestUrl: 'https://24dfd6fd4287-stremio-tmdb.baby-beamup.club/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'watch-calendar',
+    name: 'Watch Calendar',
+    category: 'catalogs',
+    types: ['series'],
+    provides: ['catalogs', 'metadata'],
+    tags: [],
+    description:
+      'Browse your watch history grouped by day on a calendar, so you can see what you watched and when.',
+    note: 'Open setup to connect your history, then copy your personal manifest link.',
+    manifestUrl: 'https://671b48e0b461-stremio-watch-calendar.baby-beamup.club/manifest.json',
+    configureUrl: 'https://671b48e0b461-stremio-watch-calendar.baby-beamup.club/configure'
+  },
+  {
+    id: 'watch-history',
+    name: 'Watch History',
+    category: 'catalogs',
+    types: ['movie', 'series'],
+    provides: ['catalogs'],
+    tags: [],
+    description:
+      'Everything you have watched as filterable rows, including imported or manually marked titles.',
+    note: 'Open setup to choose filters and options, then copy your personal manifest link.',
+    manifestUrl: 'https://mycelium.myceliation.workers.dev/history/manifest.json',
+    configureUrl: 'https://mycelium.myceliation.workers.dev/configure'
+  },
+  {
+    id: 'syncribullet',
+    name: 'Syncribullet',
+    category: 'catalogs',
+    types: ['anime', 'movie', 'series'],
+    provides: ['catalogs', 'metadata', 'subtitles'],
+    tags: [],
+    description:
+      'Anime catalog, metadata and subtitle addon that mixes your sync lists into one place.',
+    note: 'Open setup to connect your accounts and pick lists, then copy your personal manifest link.',
+    manifestUrl: 'https://56bca7d190fc-syncribullet.baby-beamup.club/manifest.json',
+    configureUrl: 'https://56bca7d190fc-syncribullet.baby-beamup.club/configure'
+  },
+
+  // ------------------------------------------------------- more subtitles
+  {
+    id: 'aio-subtitle-pro',
+    name: 'AIO Subtitle PRO',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitle addon using OpenSubtitles PRO, with AI context-aware translation, bilingual subtitles and SDH support.',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://aiosubtitle.org/stremio/manifest.json',
+    configureUrl: 'https://aiosubtitle.org/stremio/configure'
+  },
+  {
+    id: 'addic7ed',
+    name: 'Addic7ed Subtitles',
+    category: 'subtitles',
+    types: ['series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles for TV series from Addic7ed, by dexter21767.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://2ecbbd610840-addic7ed.baby-beamup.club/manifest.json',
+    configureUrl: 'https://2ecbbd610840-addic7ed.baby-beamup.club/configure'
+  },
+  {
+    id: 'animeo',
+    name: 'Animeo',
+    category: 'subtitles',
+    types: ['anime', 'movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Anime-focused subtitle addon that also lets you track your anime progress with AniList.',
+    note: 'Open setup to connect AniList and choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://7a625ac658ec-animeo.baby-beamup.club/manifest.json',
+    configureUrl: 'https://7a625ac658ec-animeo.baby-beamup.club/configure'
+  },
+  {
+    id: 'auto-sub-translate-deepl',
+    name: 'Auto Subtitle Translate (DeepL)',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Takes subtitles from OpenSubtitles and translates them into your preferred language using DeepL.',
+    note: 'Open setup to choose source and target languages, then copy your personal manifest link.',
+    manifestUrl: 'https://deeplsubtitle.sonsuzanime.com/manifest.json',
+    configureUrl: 'https://deeplsubtitle.sonsuzanime.com/configure'
+  },
+  {
+    id: 'buta-no-subs',
+    name: 'Buta No Subs',
+    category: 'subtitles',
+    types: ['anime', 'movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Adds Japanese subtitles from Jimaku and Kitsunekko — handy for anime.',
+    note: null,
+    manifestUrl: 'https://buta-no-subs-stremio-addon.onrender.com/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'dual-subs',
+    name: 'Dual Subs',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Two subtitle languages at once, aligned so they stay in sync: your own language plus the one you are learning.',
+    note: 'Open setup at dualsubs.vagames.net/go (about a minute), then copy your personal manifest link.',
+    manifestUrl: 'https://dualsubs.vagames.net/manifest.json',
+    configureUrl: 'https://dualsubs.vagames.net/go'
+  },
+  {
+    id: 'gtsubs',
+    name: 'GTSubs',
+    category: 'subtitles',
+    types: ['movie', 'series', 'anime'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Auto-translates subtitles using Google Translate.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://gtsubs.strem.top/manifest.json',
+    configureUrl: 'https://gtsubs.strem.top/configure'
+  },
+  {
+    id: 'heb-subs',
+    name: 'Heb Subs Premium',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Hebrew subtitles from several subtitle sites combined into one addon.',
+    note: 'Open setup to choose sources and options, then copy your personal manifest link.',
+    manifestUrl: 'https://stremiohebsubs.onrender.com/manifest.json',
+    configureUrl: 'https://stremiohebsubs.onrender.com/configure'
+  },
+  {
+    id: 'jimaku',
+    name: 'Jimaku Subtitles v2',
+    category: 'subtitles',
+    types: ['anime', 'movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Japanese subtitles for anime from the Jimaku.cc community database. Works best together with an anime metadata addon such as Anime Kitsu.',
+    note: 'Open setup to choose options, then copy your personal manifest link.',
+    manifestUrl: 'https://56bf09e9ba27-jimaku-subs-stremiov2.baby-beamup.club/manifest.json',
+    configureUrl: 'https://56bf09e9ba27-jimaku-subs-stremiov2.baby-beamup.club/configure'
+  },
+  {
+    id: 'kontyx',
+    name: 'KONTYX Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Hybrid subtitle addon with instant results and AI translations ready within seconds for missing languages.',
+    note: 'Open setup to see how it works and generate your manifest link.',
+    manifestUrl: 'https://subs.kontyx.gr/stremio/v2/manifest.json',
+    configureUrl: 'https://subs.kontyx.gr/stremio/v2/configure'
+  },
+  {
+    id: 'ktuvit',
+    name: 'Ktuvit.me Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Hebrew subtitles from Ktuvit.me (unofficial addon by Maor Development).',
+    note: null,
+    manifestUrl: 'https://4b139a4b7f94-ktuvit-stremio.baby-beamup.club/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'legendasdivx',
+    name: 'LegendasDivx.pt',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Portuguese subtitles from LegendasDivx.pt.',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://e1d6cc1ff4a7-legendasdivx-stremio.baby-beamup.club/manifest.json',
+    configureUrl: 'https://e1d6cc1ff4a7-legendasdivx-stremio.baby-beamup.club/configure'
+  },
+  {
+    id: 'opensubtitles-org',
+    name: 'OpenSubtitles.org Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from opensubtitles.org, by dexter21767.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://2ecbbd610840-opensubtitles.baby-beamup.club/manifest.json',
+    configureUrl: 'https://2ecbbd610840-opensubtitles.baby-beamup.club/configure'
+  },
+  {
+    id: 'persian-subs',
+    name: 'Persian Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Persian (Farsi) subtitles from the SubSource API.',
+    note: null,
+    manifestUrl: 'https://stremio.alirostami.com/subtitles/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'pgssubtitle',
+    name: 'PGSSUBTITLE',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Local subtitles imported from OpenSubtitles, SubSource, Subscene, Community Subs and more; supports .srt, .vtt, .ass and .sub files.',
+    note: null,
+    manifestUrl: 'https://pgssubtitle.onrender.com/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'podnapisi',
+    name: 'Podnapisi Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from Podnapisi, by dexter21767.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://2ecbbd610840-podnapisi.baby-beamup.club/manifest.json',
+    configureUrl: 'https://2ecbbd610840-podnapisi.baby-beamup.club/configure'
+  },
+  {
+    id: 'rosettasubs',
+    name: 'RosettaSubs',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles in 30+ languages from OpenSubtitles, SubDL and Wyzie, with dual-language immersion tracks and AI translation when a language is missing.',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://rosettasubs.onrender.com/manifest.json',
+    configureUrl: 'https://rosettasubs.onrender.com/configure'
+  },
+  {
+    id: 'subsro',
+    name: 'Subs.ro Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Romanian subtitles from Subs.ro (unofficial addon).',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://cdcd7719a6b3-stremio-subs-ro.baby-beamup.club/manifest.json',
+    configureUrl: 'https://cdcd7719a6b3-stremio-subs-ro.baby-beamup.club/configure'
+  },
+  {
+    id: 'subscene',
+    name: 'Subscene Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from Subscene, by dexter21767.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://2ecbbd610840-subscene.baby-beamup.club/manifest.json',
+    configureUrl: 'https://2ecbbd610840-subscene.baby-beamup.club/configure'
+  },
+  {
+    id: 'subtito',
+    name: 'Subtito',
+    category: 'subtitles',
+    types: ['anime', 'movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'AI-translated subtitles in your language for movies, series and anime.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://subtito.com/manifest.json',
+    configureUrl: 'https://subtito.com/configure'
+  },
+  {
+    id: 'thesubtitledb',
+    name: 'TheSubtitleDB',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from TheSubtitleDB, a corpus of over ten million subtitle files.',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://api.thesubtitledb.org/integrations/stremio/manifest.json',
+    configureUrl: 'https://api.thesubtitledb.org/integrations/stremio/configure'
+  },
+  {
+    id: 'titlovi',
+    name: 'Titlovi.com Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from Titlovi.com — a community addon by CoRySus (Balkan languages).',
+    note: 'Open setup to choose languages and options, then copy your personal manifest link.',
+    manifestUrl: 'https://subtitles.mooo.com/manifest.json',
+    configureUrl: 'https://subtitles.mooo.com/configure'
+  },
+  {
+    id: 'turkcealtyazi',
+    name: 'TurkceAltyazi.Org',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Turkish subtitles from TurkceAltyazi.org.',
+    note: 'Open setup to choose options, then copy your personal manifest link.',
+    manifestUrl: 'https://5a0d1888fa64-turkcealtyaziorg.baby-beamup.club/manifest.json',
+    configureUrl: 'https://5a0d1888fa64-turkcealtyaziorg.baby-beamup.club/configure'
+  },
+  {
+    id: 'wizdom',
+    name: 'Wizdom Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Hebrew subtitles from wizdom.xyz (unofficial addon by Maor Development).',
+    note: null,
+    manifestUrl: 'https://4b139a4b7f94-wizdom-stremio-v2.baby-beamup.club/manifest.json',
+    configureUrl: null
+  },
+  {
+    id: 'yifysubtitles',
+    name: 'YIFY Subtitles',
+    category: 'subtitles',
+    types: ['movie', 'series'],
+    provides: ['subtitles'],
+    tags: [],
+    description:
+      'Subtitles from YIFY Subtitles, by dexter21767.',
+    note: 'Open setup to choose languages, then copy your personal manifest link.',
+    manifestUrl: 'https://2ecbbd610840-yifysubtitles.baby-beamup.club/manifest.json',
+    configureUrl: 'https://2ecbbd610840-yifysubtitles.baby-beamup.club/configure'
+  },
+
+  // ------------------------------------------------------ more ratings/extras
+  {
+    id: 'cinemeta-ratings',
+    name: 'Cinemeta (with ratings)',
+    category: 'extras',
+    types: ['movie', 'series'],
+    provides: ['catalogs', 'metadata', 'ratings'],
+    tags: [],
+    description:
+      'Cinemeta catalogues and metadata with rating badges added to posters through RatingPosterDB. Requires a paid RPDB key.',
+    note: 'Open setup to enter your RPDB key and poster options, then copy your personal manifest link.',
+    manifestUrl: 'https://cinemeta.ratingposterdb.com/manifest.json',
+    configureUrl: 'https://cinemeta.ratingposterdb.com/configure'
   }
 ];

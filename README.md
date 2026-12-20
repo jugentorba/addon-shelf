@@ -6,18 +6,18 @@ A small installable web app (PWA) that makes finding addons for Nuvio simple. Li
 
 ## What it does
 
-- 34 curated addons across catalogs & metadata, subtitles, ratings & trailers and discovery
+- 77 curated addons across catalogs & metadata (36), subtitles (36), ratings & trailers (4) and discovery (1)
 - **Preference filters:**
   - **Content** — Movies, Series, Anime
   - **Adds** — Catalogs, Metadata, Subtitles, Ratings, Trailers, Recommendations
   - **Setup** — Ready to paste vs Needs setup
   - **Working only** — hide addons whose manifest did not answer
 - category tabs and free-text search
-- live manifest check with latency ("Online" / "Unreachable here")
+- live manifest check with latency ("Online" / "Can't verify here" for hosts that block browser checks / "Unreachable here")
 - one tap to copy the install link, or open the addon's setup page
 - built-in install steps for Nuvio
 
-It only lists non-stream addons (catalogs, metadata, subtitles, ratings, trailers, recommendations). Stream scrapers and unlicensed video sources are intentionally excluded. "Streaming Catalogs" and similar entries only add rows showing what is trending on each service; they do not play or download anything.
+It only lists non-stream addons (catalogs, metadata, subtitles, ratings, trailers, recommendations). Stream scrapers and unlicensed video sources are intentionally excluded. "Streaming Catalogs" and similar entries only add rows showing what is trending on each service; they do not play or download anything. Sources for the list are the official Stremio addon collections and the Cinemeta community addon catalog; entries that were unreachable were left out.
 
 ## Run it on your Mac
 
@@ -62,6 +62,6 @@ git add -A && git commit -m "Update addons" && git push
 
 ## Notes
 
-- "Online" means the addon's `manifest.json` answered the browser and returned a valid manifest. If a host blocks browser requests (CORS), it can show "Unreachable here" even though it still works in Nuvio.
+- "Online" means the addon's `manifest.json` answered the browser and returned a valid manifest. If a host blocks browser requests (CORS), the app retries with an opaque request and shows "Can't verify here" — the addon can still be installed in Nuvio.
 - Configurable addons (AIO Metadata, Streaming Catalogs, SubMaker, etc.) give you a personal install link after you pick settings on their setup page. The copied link on the card is the default one.
 - Addon links belong to their respective authors. Addon Shelf is not affiliated with Nuvio.

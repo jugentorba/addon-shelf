@@ -129,6 +129,9 @@
       return '<span class="status" data-state="online"><span class="dot"></span>Online' +
         (status.ms != null ? ' · ' + esc(status.ms) + ' ms' : '') + '</span>';
     }
+    if (status.state === 'unverified') {
+      return '<span class="status" data-state="unverified" title="' + esc(status.error || 'The addon server does not allow browser checks. It still works in Nuvio.') + '"><span class="dot"></span>Can\'t verify here</span>';
+    }
     if (status.state === 'offline') {
       return '<span class="status" data-state="offline" title="' + esc(status.error || 'Unreachable') + '"><span class="dot"></span>Unreachable here</span>';
     }
@@ -187,17 +190,20 @@
   function updateStats() {
     var online = 0;
     var offline = 0;
+    var unverified = 0;
     var checking = 0;
     ADDONS.forEach(function (addon) {
       var s = getStatus(addon).state;
       if (s === 'online') online++;
       else if (s === 'offline') offline++;
+      else if (s === 'unverified') unverified++;
       else checking++;
     });
     if (checking > 0) {
       statsEl.textContent = 'Checking addons… ' + online + '/' + ADDONS.length + ' online';
-    } else if (offline > 0) {
-      statsEl.textContent = online + ' of ' + ADDONS.length + ' online';
+    } else if (offline > 0 || unverified > 0) {
+      statsEl.textContent = online + ' of ' + ADDONS.length + ' online' +
+        (unverified > 0 ? ' · ' + unverified + ' unverified' : '');
     } else {
       statsEl.textContent = 'All ' + ADDONS.length + ' addons online';
     }
@@ -265,10 +271,22 @@
       var now = (window.performance && performance.now) ? performance.now() : Date.now();
       return { state: 'online', ms: Math.max(1, Math.round(now - started)) };
     }).catch(function (err) {
-      var msg = 'Unreachable';
-      if (err && err.name === 'AbortError') msg = 'Timed out';
-      else if (err && err.message) msg = err.message;
-      return { state: 'offline', error: msg };
+      if (err && err.name === 'AbortError') return { state: 'offline', error: 'Timed out' };
+      // A normal fetch fails both when a host is down and when it simply does not
+      // allow browser (CORS) requests. An opaque no-cors request tells them apart:
+      // if it resolves, the addon is reachable but cannot be verified from here.
+      return fetch(addon.manifestUrl, {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      }).then(function () {
+        return { state: 'unverified', error: 'This addon server does not allow browser checks (CORS). It can still be installed in Nuvio.' };
+      }).catch(function () {
+        var msg = 'Unreachable';
+        if (err && err.message) msg = err.message;
+        return { state: 'offline', error: msg };
+      });
     }).then(function (result) {
       if (timer) clearTimeout(timer);
       return result;
