@@ -214,7 +214,11 @@
     });
     render();
 
-    Promise.all(ADDONS.map(function (addon) {
+    // Check a few at a time so one slow host never holds up the rest.
+    var queue = ADDONS.slice();
+    function worker() {
+      if (!queue.length) return Promise.resolve();
+      var addon = queue.shift();
       return checkOne(addon).then(function (result) {
         state.status[addon.id] = result;
         var card = listEl.querySelector('.card[data-id="' + cssEscape(addon.id) + '"]');
@@ -223,8 +227,14 @@
           if (old) old.outerHTML = statusMarkup(result);
         }
         updateStats();
+        return worker();
       });
-    })).then(function () {
+    }
+
+    var workers = [];
+    for (var i = 0; i < 6; i++) workers.push(worker());
+
+    Promise.all(workers).then(function () {
       recheckEl.disabled = false;
       recheckEl.textContent = 'Re-check all';
       if (state.onlineOnly) render();
@@ -239,7 +249,7 @@
 
   function checkOne(addon) {
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
     var started = (window.performance && performance.now) ? performance.now() : Date.now();
 
     return fetch(addon.manifestUrl, {
