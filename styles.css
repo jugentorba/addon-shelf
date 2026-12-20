@@ -182,11 +182,88 @@ main {
   font-weight: 650;
 }
 
-.toolbar-actions {
+.toolbar > .chips {
+  margin-top: 2px;
+}
+
+.prefs {
+  display: grid;
+  gap: 10px;
+  background: rgba(18, 22, 36, 0.7);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.pref-row {
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.pref-label {
+  width: 64px;
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pref-row .chips {
+  flex: 1;
+  min-width: 0;
+}
+
+.chip.small {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+
+.chip.small[aria-checked="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #0b0d14;
+  font-weight: 650;
+}
+
+.pref-row .switch {
+  margin-left: auto;
+}
+
+.btn.small {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #c7c8ff;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-btn:hover {
+  color: #ffffff;
 }
 
 .switch {
@@ -322,6 +399,29 @@ main {
   background: rgba(52, 211, 153, 0.1);
   color: #6ee7b7;
   border-color: rgba(52, 211, 153, 0.25);
+}
+
+.tag.setup {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+.tag.ready {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.meta-line {
+  font-size: 0.78rem;
+  color: #aeb7d4;
+  margin-top: -4px;
+}
+
+.meta-line .sep {
+  color: #5d688a;
+  margin: 0 2px;
 }
 
 .card .note {
@@ -541,6 +641,18 @@ footer {
   .toolbar-actions {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .pref-label {
+    width: 100%;
+  }
+
+  .pref-row .switch {
+    margin-left: 0;
+  }
+
+  .prefs {
+    padding: 12px;
   }
 }
 

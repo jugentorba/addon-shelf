@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Addon Shelf — Safe addons for Nuvio</title>
-  <meta name="description" content="A simple directory of safe, legal addons for Nuvio: catalogues, metadata, subtitles, ratings, trailers and recommendations.">
+  <meta name="description" content="A simple directory of safe, legal addons for Nuvio: catalogs, metadata, subtitles, ratings, trailers and recommendations, with filters for your preferences.">
   <meta name="theme-color" content="#0b0d14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,29 +28,45 @@
 
   <main>
     <section class="intro">
-      <p>Catalogues, metadata, subtitles, ratings and trailers — tap once to copy a link, paste it into Nuvio, done.</p>
-      <p class="scope">No stream scrapers or unlicensed video sources are listed here. Just tools that make your library look and read better.</p>
+      <p>Catalogs, metadata, subtitles, ratings, trailers and recommendations — filter by what you like, tap once to copy a link, paste it into Nuvio, done.</p>
+      <p class="scope">No stream scrapers or unlicensed video sources are listed here. “Streaming Catalogs” and similar rows only show what is trending on each service; they do not play or download anything.</p>
     </section>
 
-    <section class="toolbar" aria-label="Search and filters">
+    <section class="toolbar" aria-label="Search and category">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input id="search" type="search" placeholder="Search addons…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search addons">
       </div>
-      <div class="toolbar-row">
-        <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
-        <div class="toolbar-actions">
-          <label class="switch">
-            <input type="checkbox" id="onlineOnly">
-            <span>Working only</span>
-          </label>
-          <button type="button" class="btn ghost" id="recheck">Re-check all</button>
-        </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+    </section>
+
+    <section class="prefs" aria-label="Preference filters">
+      <div class="pref-row">
+        <span class="pref-label">Content</span>
+        <div class="chips" id="pref-type" data-pref="type" role="group" aria-label="Content type"></div>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label">Adds</span>
+        <div class="chips" id="pref-provides" data-pref="provides" role="group" aria-label="What the addon adds"></div>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label">Setup</span>
+        <div class="chips" id="pref-setup" data-pref="setup" role="group" aria-label="Setup needed"></div>
+        <label class="switch">
+          <input type="checkbox" id="onlineOnly">
+          <span>Working only</span>
+        </label>
+        <button type="button" class="btn ghost small" id="recheck">Re-check all</button>
       </div>
     </section>
 
+    <div class="result-bar">
+      <span id="count" aria-live="polite"></span>
+      <button type="button" class="link-btn" id="clear" hidden>Clear filters</button>
+    </div>
+
     <section id="list" class="grid" aria-live="polite"></section>
-    <p id="empty" class="empty" hidden>No addons match that search. Try a different word or category.</p>
+    <p id="empty" class="empty" hidden>No addons match those filters. Try “Any” in one of the preference rows or clear the filters.</p>
 
     <section class="guide">
       <details open>
@@ -58,7 +74,7 @@
         <ol>
           <li>Open <strong>Nuvio</strong> and go to <strong>Settings → Addons</strong>.</li>
           <li>Tap <strong>Add Addon</strong>, paste the copied link into <strong>Addon URL</strong>, then tap <strong>Install Addon</strong>.</li>
-          <li>For addons marked <em>Configurable</em>: tap <strong>Open setup</strong>, choose your options, then copy the personal link it gives you and paste that into Nuvio.</li>
+          <li>For addons marked <em>Needs setup</em>: tap <strong>Open setup</strong>, choose your options, then copy the personal link it gives you and paste that into Nuvio.</li>
           <li>Put your metadata addon above the others in Nuvio's addon list so posters and descriptions come from it first.</li>
         </ol>
         <p class="hint">Cinemeta and OpenSubtitles v3 already ship with Nuvio, so you can skip those unless you removed them.</p>
@@ -67,7 +83,7 @@
   </main>
 
   <footer>
-    <p>Addon Shelf is a small local directory, not affiliated with Nuvio. Addon links belong to their respective authors. Only install addons that point to licensed or public-domain content.</p>
+    <p>Addon Shelf is a small directory, not affiliated with Nuvio. Addon links belong to their respective authors. Only install addons that point to licensed or public-domain content.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

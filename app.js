@@ -3,11 +3,15 @@
 
   var ADDONS = window.NUVIO_ADDONS || [];
   var CATEGORIES = window.ADDON_CATEGORIES || [{ id: 'all', label: 'All' }];
+  var TYPES = window.ADDON_TYPES || [{ id: 'any', label: 'Any' }];
+  var PROVIDES = window.ADDON_PROVIDES || [{ id: 'any', label: 'Any' }];
+  var SETUP = window.ADDON_SETUP || [{ id: 'any', label: 'Any' }];
 
   var state = {
     category: 'all',
     query: '',
     onlineOnly: false,
+    prefs: { type: 'any', provides: 'any', setup: 'any' },
     status: {} // id -> { state: 'checking'|'online'|'offline', ms?, error? }
   };
 
@@ -19,6 +23,8 @@
   var recheckEl = document.getElementById('recheck');
   var statsEl = document.getElementById('stats');
   var toastEl = document.getElementById('toast');
+  var countEl = document.getElementById('count');
+  var clearEl = document.getElementById('clear');
   var toastTimer = null;
 
   function esc(value) {
@@ -30,22 +36,16 @@
       .replace(/'/g, '&#39;');
   }
 
-  function categoryLabel(id) {
-    for (var i = 0; i < CATEGORIES.length; i++) {
-      if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+  function labelOf(list, id) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i].label;
     }
     return id;
   }
 
-  function manifestId(url) {
-    if (!url) return '';
-    try {
-      var u = new URL(url);
-      return u.hostname.replace(/^www\./, '');
-    } catch (e) {
-      return url;
-    }
-  }
+  function categoryLabel(id) { return labelOf(CATEGORIES, id); }
+  function typeLabel(id) { return labelOf(TYPES, id); }
+  function providesLabel(id) { return labelOf(PROVIDES, id); }
 
   function showToast(message) {
     toastEl.textContent = message;
@@ -89,18 +89,38 @@
     return state.status[addon.id] || { state: 'checking' };
   }
 
+  function setupKind(addon) {
+    return addon.configureUrl ? 'configurable' : 'ready';
+  }
+
+  function hasActivePrefs() {
+    return state.prefs.type !== 'any' || state.prefs.provides !== 'any' || state.prefs.setup !== 'any';
+  }
+
+  function hasAnyFilter() {
+    return state.category !== 'all' || state.query.trim() !== '' || state.onlineOnly || hasActivePrefs();
+  }
+
   function matches(addon) {
     if (state.category !== 'all' && addon.category !== state.category) return false;
+    if (state.prefs.type !== 'any' && (addon.types || []).indexOf(state.prefs.type) === -1) return false;
+    if (state.prefs.provides !== 'any' && (addon.provides || []).indexOf(state.prefs.provides) === -1) return false;
+    if (state.prefs.setup !== 'any' && setupKind(addon) !== state.prefs.setup) return false;
 
     var status = getStatus(addon);
     if (state.onlineOnly && status.state !== 'online' && status.state !== 'checking') return false;
 
     var q = state.query.trim().toLowerCase();
     if (!q) return true;
-    var haystack = [addon.name, addon.description, addon.note || '', categoryLabel(addon.category)]
-      .concat(addon.tags || [])
-      .join(' ')
-      .toLowerCase();
+    var haystack = [
+      addon.name,
+      addon.description,
+      addon.note || '',
+      categoryLabel(addon.category),
+      (addon.tags || []).join(' '),
+      (addon.types || []).map(typeLabel).join(' '),
+      (addon.provides || []).map(providesLabel).join(' ')
+    ].join(' ').toLowerCase();
     return haystack.indexOf(q) !== -1;
   }
 
@@ -117,10 +137,16 @@
 
   function cardMarkup(addon) {
     var status = getStatus(addon);
-    var tags = (addon.tags || []).map(function (tag) {
-      var cls = tag.toLowerCase() === 'preinstalled' ? 'tag pre' : 'tag';
-      return '<span class="' + cls + '">' + esc(tag) + '</span>';
-    }).join('');
+    var tags = '';
+    if ((addon.tags || []).indexOf('Preinstalled') !== -1) {
+      tags += '<span class="tag pre">Preinstalled</span>';
+    }
+    tags += addon.configureUrl
+      ? '<span class="tag setup">Needs setup</span>'
+      : '<span class="tag ready">Ready to paste</span>';
+
+    var typeText = (addon.types || []).map(typeLabel).join(' · ');
+    var providesText = (addon.provides || []).map(providesLabel).join(', ');
 
     var buttons = '';
     if (addon.configureUrl) {
@@ -134,7 +160,8 @@
           '<h2>' + esc(addon.name) + '</h2>' +
           '<span class="category-badge">' + esc(categoryLabel(addon.category)) + '</span>' +
         '</div>' +
-        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '<div class="meta-line">' + esc(typeText) + ' <span class="sep">•</span> ' + esc(providesText) + '</div>' +
+        '<div class="tags">' + tags + '</div>' +
         '<p class="desc">' + esc(addon.description) + '</p>' +
         (addon.note ? '<p class="note">' + esc(addon.note) + '</p>' : '') +
         '<div class="url-row">' +
@@ -152,6 +179,8 @@
     listEl.innerHTML = visible.map(cardMarkup).join('');
     emptyEl.hidden = visible.length !== 0;
     listEl.hidden = visible.length === 0;
+    countEl.textContent = 'Showing ' + visible.length + ' of ' + ADDONS.length + ' addons';
+    clearEl.hidden = !hasAnyFilter();
     updateStats();
   }
 
@@ -210,7 +239,7 @@
 
   function checkOne(addon) {
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 9000) : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
     var started = (window.performance && performance.now) ? performance.now() : Date.now();
 
     return fetch(addon.manifestUrl, {
@@ -236,6 +265,20 @@
     });
   }
 
+  function prefChipsMarkup(options, prefName, current) {
+    return options.map(function (opt) {
+      return '<button type="button" class="chip small" role="radio" data-pref="' + esc(prefName) +
+        '" data-val="' + esc(opt.id) + '" aria-checked="' + (current === opt.id ? 'true' : 'false') + '">' +
+        esc(opt.label) + '</button>';
+    }).join('');
+  }
+
+  function renderPrefs() {
+    document.getElementById('pref-type').innerHTML = prefChipsMarkup(TYPES, 'type', state.prefs.type);
+    document.getElementById('pref-provides').innerHTML = prefChipsMarkup(PROVIDES, 'provides', state.prefs.provides);
+    document.getElementById('pref-setup').innerHTML = prefChipsMarkup(SETUP, 'setup', state.prefs.setup);
+  }
+
   function renderChips() {
     chipsEl.innerHTML = CATEGORIES.map(function (cat) {
       var count = cat.id === 'all'
@@ -254,6 +297,15 @@
     render();
   });
 
+  document.querySelector('.prefs').addEventListener('click', function (event) {
+    var chip = event.target.closest('.chip[data-pref]');
+    if (!chip) return;
+    var pref = chip.getAttribute('data-pref');
+    state.prefs[pref] = chip.getAttribute('data-val');
+    renderPrefs();
+    render();
+  });
+
   searchEl.addEventListener('input', function () {
     state.query = searchEl.value;
     render();
@@ -265,6 +317,18 @@
   });
 
   recheckEl.addEventListener('click', checkAll);
+
+  clearEl.addEventListener('click', function () {
+    state.category = 'all';
+    state.query = '';
+    state.onlineOnly = false;
+    onlineOnlyEl.checked = false;
+    searchEl.value = '';
+    state.prefs = { type: 'any', provides: 'any', setup: 'any' };
+    renderChips();
+    renderPrefs();
+    render();
+  });
 
   listEl.addEventListener('click', function (event) {
     var btn = event.target.closest('[data-copy]');
@@ -282,6 +346,7 @@
   });
 
   renderChips();
+  renderPrefs();
   render();
   checkAll();
 

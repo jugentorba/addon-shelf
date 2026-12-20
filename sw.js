@@ -1,5 +1,6 @@
-// Minimal offline shell for Addon Shelf. Addon status checks are always live.
-var CACHE = 'addon-shelf-v1';
+// Offline shell for Addon Shelf, with network-first so updates show up immediately.
+// Addon status checks are cross-origin and always go straight to the network.
+var CACHE = 'addon-shelf-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -44,15 +45,15 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return; // never intercept addon manifest checks
 
   event.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
+    fetch(req).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (cached) {
+        if (cached) return cached;
         if (req.mode === 'navigate') return caches.match('./index.html');
         throw new Error('Offline');
       });
